@@ -30,12 +30,18 @@ Windows Endpoint (Lab VM) ──(1517/TCP TLS)──► Wazuh Manager ──(920
 
 See [docs/architecture.md](docs/architecture.md) for Mermaid diagrams covering both the **Detection Path** and the **Response Path**.
 
-## Quick Start (Offline Tests — Safe on Any Machine)
+## Quick Start (Offline Demo & Tests — Safe on Any Machine)
 
-Run the full 14-scenario offline test suite with PowerShell (5.1 on Windows or 7+ on Linux/macOS):
+Run the **5-minute examiner-friendly offline demo** (PowerShell 5.1 on Windows or `pwsh` on Linux/macOS):
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\tests\Run-AegisIdTests.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Run-OfflineDemo.ps1
+```
+
+Run the full **14-scenario offline test suite** (`15/15` checks):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\Run-AegisIdTests.ps1
 ```
 
 Validate YAML Sigma rules, JSON monitors, XML configs, and JSONL fixtures with Python 3:
@@ -44,11 +50,17 @@ Validate YAML Sigma rules, JSON monitors, XML configs, and JSONL fixtures with P
 python3 ./scripts/validate_repo.py
 ```
 
-Run the read-only Active Response self-test:
+Run the read-only Active Response self-test (`9/9` checks):
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\responses\self-test.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\responses\self-test.ps1
 ```
+
+Ready-to-submit academic deliverables:
+- Full B.Tech IT Report Draft: [reports/final-project-report-draft.md](reports/final-project-report-draft.md)
+- 10-Slide Presentation Deck (Marp/Markdown): [reports/slides-10-deck.md](reports/slides-10-deck.md)
+- 20 Viva Q&As: [reports/viva-qa.md](reports/viva-qa.md)
+- Real captured **offline synthetic** outputs: [evidence/offline-runs/](evidence/offline-runs/)
 
 ## Repository Structure
 

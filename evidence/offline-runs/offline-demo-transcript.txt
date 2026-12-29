@@ -1,0 +1,45 @@
+==================================================================
+  AegisID | OFFLINE SYNTHETIC VIVA DEMONSTRATION
+  (All events below are fabricated RFC 5737 test fixtures)
+==================================================================
+
+[1/5] Running AegisID correlation engine on 38 synthetic events...
+AegisID Correlation Summary
+  Processed events   : 38
+  Skipped duplicates : 0
+  Skipped invalid    : 0
+  Total alerts       : 9 (threat=8, demo=1)
+  - AEG-01 | MEDIUM | 2026-01-01T09:04:00Z | LAB-WIN01 | user=student01 | ip=192.0.2.10 | evidence=101,102,103,104,105
+  - AEG-02 | HIGH | 2026-01-01T09:06:00Z | LAB-WIN01 | user=student01 | ip=192.0.2.10 | evidence=101,102,103,104,105,106
+  - AEG-01 | MEDIUM | 2026-01-01T10:05:00Z | LAB-WIN01 | user=student_late | ip=192.0.2.20 | evidence=201,202,203,204,205
+  - AEG-01 | MEDIUM | 2026-01-01T12:02:00Z | LAB-WIN01 | user=student_local | ip=NONE | evidence=401,402,403,404,405
+  - AEG-03 | MEDIUM | 2026-01-01T13:00:00Z | LAB-WIN01 | user=temp_student02 | ip=NONE | evidence=501
+  - AEG-04 | HIGH | 2026-01-01T13:01:00Z | LAB-WIN01 | user=temp_student02 | ip=NONE | evidence=502
+  - AEG-05 | MEDIUM | 2026-01-01T14:00:00Z | LAB-WIN01 | user=student_locked | ip=203.0.113.15 | evidence=601
+  - AEG-06 | HIGH | 2026-01-01T14:02:00Z | LAB-WIN01 | user=student01 | ip=NONE | evidence=603
+  - DEMO-01 [DEMO] | INFORMATIONAL | 2026-01-01T15:00:00Z | LAB-WIN01 | user=student01 | ip=NONE | evidence=701
+
+[2/5] Worked Example: Changing target account on 09:06 UTC success...
+      When 4624 belongs to 'other_user': AEG-01=1, AEG-02=0 (NO false correlation!)
+
+[3/5] Testing WCS adapter with reversed (out-of-order) delivery...
+AegisID Correlation Summary
+  Processed events   : 6
+  Skipped duplicates : 0
+  Skipped invalid    : 0
+  Total alerts       : 2 (threat=2, demo=0)
+  - AEG-01 | MEDIUM | 2026-01-01T09:04:00Z | LAB-WIN01 | user=student01 | ip=192.0.2.10 | evidence=wcs-101,wcs-102,wcs-103,wcs-104,wcs-105
+  - AEG-02 | HIGH | 2026-01-01T09:06:00Z | LAB-WIN01 | user=student01 | ip=192.0.2.10 | evidence=wcs-101,wcs-102,wcs-103,wcs-104,wcs-105,wcs-106
+
+[4/5] Testing Record-Only Active Response via STDIN JSON (DEMO-01)...
+      First call  : {"containment_allowed":false,"endpoint_alias":"LAB-WIN01","source_ip_present":false,"project_id":"DEMO-01","event_ref":"701","status":"recorded","dedup_key":"DEMO-01|LAB-WIN01|701|st***1","masked_target":"st***1","reason":"Harmless DEMO-01 verification record.","action":"record-only","time_utc":"2026-12-29T09:08:44Z","demo_only":true}
+      Second call : {"endpoint_alias":"LAB-WIN01","reason":"Duplicate event reference already recorded.","containment_allowed":false,"action":"record-only","project_id":"DEMO-01","source_ip_present":false,"event_ref":"701","time_utc":"2026-12-29T09:08:44Z","masked_target":"st***1","demo_only":true,"dedup_key":"DEMO-01|LAB-WIN01|701|st***1","status":"duplicate_suppressed"}
+
+[5/5] Verifying containment safety guards (disabled by default)...
+      Protected IP (192.0.2.1)   : {"status":"rejected","action":"containment","reason":"Source IP matches protected CIDR 192.0.2.1/32."}
+      No approval (203.0.113.50) : {"source_ip":"203.0.113.50","action":"containment","planned_timeout":180,"status":"dry_run_disabled","reason":"Containment is disabled by default. Requires -EnableContainment, -ApprovedByOperator, and -SnapshotConfirmed on disposable VM."}
+
+==================================================================
+  OFFLINE DEMO COMPLETE — Zero changes made to this computer.
+  Live Wazuh 5.0.0 checks remain honestly marked PENDING.
+==================================================================

@@ -22,9 +22,11 @@ Last updated: **2026-12-29** (workspace scaffolding session)
 | Active Response handler (`responses/`) | **Generated + Syntax-checked + Offline-tested (Win PS 5.1 & Linux pwsh 7.7)** | `responses/self-test.ps1` passed **9/9** on **both** Linux `pwsh 7.7.1` and student's Windows PowerShell `5.1.26100.10248`. Live Wazuh dispatch PENDING. |
 | Correlation helper (`scripts/Invoke-AegisIdCorrelation.ps1`) | **Generated + Syntax-checked + Offline-tested (Win PS 5.1 & Linux pwsh 7.7)** | Fixed PS 7.7 `PSEnumerableBinder` array bug and PS 5.1 UTF-8/checkpoint bug; verified `Loaded=38, SkippedDup=38` on student laptop. Live WCS verification PENDING. |
 | 14-scenario offline test suite (`tests/`) | **Generated + Offline-tested (Win PS 5.1 & Linux pwsh 7.7)** | `tests/Run-AegisIdTests.ps1` passed **15/15** offline checks on **both** Linux `pwsh 7.7.1` and student's Windows PowerShell `5.1.26100.10248`; **6** live checks remain `PENDING` in `tests/test-matrix.csv`. |
-| Sanitization & static validators (`scripts/`) | **Generated + Offline-tested** | `validate_repo.py` (**15/15** files, 0 errors), `bash -n inspect-ubuntu-lab.sh` (0 errors), `Check-Sanitization.ps1` (**0** flags). |
+| Sanitization & static validators (`scripts/`) | **Generated + Offline-tested** | `validate_repo.py` (**15/15** files, 0 errors), `bash -n inspect-ubuntu-lab.sh` & `deploy-wazuh5-rules.sh` (0 errors), `Check-Sanitization.ps1` (**0** flags). |
+| Offline viva demo & preflight (`scripts/`) | **Generated + Offline-tested** | `scripts/Run-OfflineDemo.ps1` runs full 5-step synthetic walkthrough cleanly; `scripts/deploy-wazuh5-rules.sh` read-only Wazuh 5.0 preflight helper ready. |
+| Offline run evidence (`evidence/offline-runs/`) | **Generated (real offline captures)** | Real script outputs clearly labeled `OFFLINE SYNTHETIC` (NOT live Wazuh screenshots). |
 | Dashboard specs (`dashboard/`) | **Generated** | Manual recreation guide, panel definitions, queries. Live `.ndjson` export is PENDING (never fabricated). |
-| Reports, slides, demo script, 20 viva Q&As (`reports/`) | **Generated** | Resume bullets and live metrics kept honestly labeled as offline / planned until live run. |
+| Reports, complete draft, 10-slide deck & 20 viva Q&As (`reports/`) | **Generated** | Includes full [final-project-report-draft.md](reports/final-project-report-draft.md) and [slides-10-deck.md](reports/slides-10-deck.md); live metrics kept honestly `PENDING`. |
 
 ## Student Lab Checkpoints (Unverified Until Redacted Output Returned)
 

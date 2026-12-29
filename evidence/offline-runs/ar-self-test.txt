@@ -1,0 +1,10 @@
+[PASS] DEMO-01 writes valid record (exit=0 status=recorded)
+[PASS] DEMO-01 duplicate suppressed (exit=0 status=duplicate_suppressed)
+[PASS] AEG-04 writes valid record (exit=0 status=recorded)
+[PASS] Unrelated Notepad file skipped (exit=14 status=skipped)
+[PASS] Invalid JSON rejected (exit=12 status=rejected)
+[PASS] Missing IP rejects containment (exit=0 status=dry_run_ok)
+[PASS] Protected IP rejects containment (exit=0 status=dry_run_ok)
+[PASS] Denied/invalid output path fails safely (exit=20 status=write_error)
+[PASS] Persisted record count == 2 (dedup verified)
+All Active Response self-tests PASSED.

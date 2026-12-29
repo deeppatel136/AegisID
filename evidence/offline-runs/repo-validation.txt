@@ -1,0 +1,17 @@
+[OK] Sigma YAML: detections/rules/aeg-03-user-account-created.yml
+[OK] Sigma YAML: detections/rules/aeg-04-admin-group-member-added.yml
+[OK] Sigma YAML: detections/rules/aeg-05-account-lockout.yml
+[OK] Sigma YAML: detections/rules/aeg-06-suspicious-powershell-parent.yml
+[OK] Sigma YAML: detections/rules/demo-01-notepad-demo-file.yml
+[OK] JSON      : config/lab-settings.example.json
+[OK] JSON      : detections/monitors/aeg-01-repeated-failed-logons.json
+[OK] JSON      : detections/monitors/aeg-02-failures-then-success.json
+[OK] JSON      : detections/monitors/ar-monitor-aeg04-demo01.json
+[OK] JSON      : responses/response-config.example.json
+[OK] JSON      : tests/fixtures/expected-outcomes.json
+[OK] XML       : config/ossec.windows.localfile.example.xml
+[OK] XML       : config/sysmon-aegisid-minimal.xml
+[OK] JSONL     : tests/fixtures/synthetic-events.jsonl (38 lines)
+[OK] JSONL     : tests/fixtures/wcs-sample-events.jsonl (6 lines)
+
+Validated 15 file(s); 0 error(s).

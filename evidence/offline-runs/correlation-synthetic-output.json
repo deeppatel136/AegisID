@@ -1,0 +1,204 @@
+{
+  "processed_events": 38,
+  "skipped_duplicates": 0,
+  "skipped_invalid": 0,
+  "checkpoint_loaded_seen": 0,
+  "alert_count": 9,
+  "threat_alert_count": 8,
+  "demo_alert_count": 1,
+  "alerts": [
+    {
+      "project_id": "AEG-01",
+      "severity": "medium",
+      "time_utc": "2026-01-01T09:04:00Z",
+      "time_ist": "2026-01-01 14:34:00 IST",
+      "endpoint": "LAB-WIN01",
+      "domain": "LAB",
+      "target_user": "student01",
+      "actor_user": "",
+      "source_ip": "192.0.2.10",
+      "confidence": "normal",
+      "containment_policy": "eligible_for_review_only",
+      "demo_only": false,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "105"
+      ],
+      "explanation": "Five distinct failed logons within 5 minutes. Possible typos, stale credentials, or guessing; not confirmed attack.",
+      "alert_key": "AEG-01|LAB-WIN01|LAB|student01|192.0.2.10|105"
+    },
+    {
+      "project_id": "AEG-02",
+      "severity": "high",
+      "time_utc": "2026-01-01T09:06:00Z",
+      "time_ist": "2026-01-01 14:36:00 IST",
+      "endpoint": "LAB-WIN01",
+      "domain": "LAB",
+      "target_user": "student01",
+      "actor_user": "",
+      "source_ip": "192.0.2.10",
+      "logon_type": 3,
+      "confidence": "normal",
+      "containment_policy": "eligible_for_review_only",
+      "demo_only": false,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106"
+      ],
+      "explanation": "Matching successful logon (4624) occurred strictly after 5th failure within 10 minutes. High-priority analyst review required; NOT confirmed compromise.",
+      "alert_key": "AEG-02|LAB-WIN01|LAB|student01|192.0.2.10|105|106"
+    },
+    {
+      "project_id": "AEG-01",
+      "severity": "medium",
+      "time_utc": "2026-01-01T10:05:00Z",
+      "time_ist": "2026-01-01 15:35:00 IST",
+      "endpoint": "LAB-WIN01",
+      "domain": "LAB",
+      "target_user": "student_late",
+      "actor_user": "",
+      "source_ip": "192.0.2.20",
+      "confidence": "normal",
+      "containment_policy": "eligible_for_review_only",
+      "demo_only": false,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "201",
+        "202",
+        "203",
+        "204",
+        "205"
+      ],
+      "explanation": "Five distinct failed logons within 5 minutes. Possible typos, stale credentials, or guessing; not confirmed attack.",
+      "alert_key": "AEG-01|LAB-WIN01|LAB|student_late|192.0.2.20|205"
+    },
+    {
+      "project_id": "AEG-01",
+      "severity": "medium",
+      "time_utc": "2026-01-01T12:02:00Z",
+      "time_ist": "2026-01-01 17:32:00 IST",
+      "endpoint": "LAB-WIN01",
+      "domain": "LAB",
+      "target_user": "student_local",
+      "actor_user": "",
+      "source_ip": null,
+      "confidence": "lower-local-only",
+      "containment_policy": "no_containment_missing_or_unreliable_ip",
+      "demo_only": false,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "401",
+        "402",
+        "403",
+        "404",
+        "405"
+      ],
+      "explanation": "Five distinct failed logons within 5 minutes. Possible typos, stale credentials, or guessing; not confirmed attack.",
+      "alert_key": "AEG-01|LAB-WIN01|LAB|student_local|NO_RELIABLE_IP|405"
+    },
+    {
+      "project_id": "AEG-03",
+      "severity": "medium",
+      "time_utc": "2026-01-01T13:00:00Z",
+      "time_ist": "2026-01-01 18:30:00 IST",
+      "endpoint": "LAB-WIN01",
+      "domain": "LAB",
+      "actor_user": "labadmin01",
+      "target_user": "temp_student02",
+      "source_ip": null,
+      "containment_policy": "no_containment_review_change",
+      "demo_only": false,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "501"
+      ],
+      "explanation": "User account created (4720). Review actor vs newly created target against approved changes.",
+      "alert_key": "AEG-03|LAB-WIN01|501"
+    },
+    {
+      "project_id": "AEG-04",
+      "severity": "high",
+      "time_utc": "2026-01-01T13:01:00Z",
+      "time_ist": "2026-01-01 18:31:00 IST",
+      "endpoint": "LAB-WIN01",
+      "domain": "LAB",
+      "actor_user": "labadmin01",
+      "target_user": "temp_student02",
+      "target_group_sid": "S-1-5-32-544",
+      "member_sid": "S-1-5-21-000-000-000-1002",
+      "source_ip": null,
+      "containment_policy": "record_only_active_response",
+      "demo_only": false,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "502"
+      ],
+      "explanation": "Member added to built-in Administrators group (S-1-5-32-544). Triggers record-only Active Response.",
+      "alert_key": "AEG-04|LAB-WIN01|502"
+    },
+    {
+      "project_id": "AEG-05",
+      "severity": "medium",
+      "time_utc": "2026-01-01T14:00:00Z",
+      "time_ist": "2026-01-01 19:30:00 IST",
+      "endpoint": "LAB-WIN01",
+      "domain": "LAB",
+      "target_user": "student_locked",
+      "source_ip": "203.0.113.15",
+      "containment_policy": "no_containment_review_lockout",
+      "demo_only": false,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "601"
+      ],
+      "explanation": "Account locked out (4740). Recorded on local SAM host for local accounts or PDC Emulator DC for domain accounts.",
+      "alert_key": "AEG-05|LAB-WIN01|601"
+    },
+    {
+      "project_id": "AEG-06",
+      "severity": "high",
+      "time_utc": "2026-01-01T14:02:00Z",
+      "time_ist": "2026-01-01 19:32:00 IST",
+      "endpoint": "LAB-WIN01",
+      "target_user": "student01",
+      "process_name": "powershell.exe",
+      "parent_name": "aegisid-synthetic-parent.exe",
+      "source_ip": null,
+      "containment_policy": "no_containment_analyst_review",
+      "demo_only": false,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "603"
+      ],
+      "explanation": "PowerShell launched from unusual parent 'aegisid-synthetic-parent.exe'. Analyst review required.",
+      "alert_key": "AEG-06|LAB-WIN01|603"
+    },
+    {
+      "project_id": "DEMO-01",
+      "severity": "informational",
+      "time_utc": "2026-01-01T15:00:00Z",
+      "time_ist": "2026-01-01 20:30:00 IST",
+      "endpoint": "LAB-WIN01",
+      "target_user": "student01",
+      "process_name": "notepad.exe",
+      "source_ip": null,
+      "containment_policy": "record_only_active_response",
+      "demo_only": true,
+      "synthetic": true,
+      "evidence_record_ids": [
+        "701"
+      ],
+      "explanation": "Harmless DEMO-01 trigger (Notepad opened AegisID-Demo.txt). Exclude from threat metrics.",
+      "alert_key": "DEMO-01|LAB-WIN01|701"
+    }
+  ]
+}

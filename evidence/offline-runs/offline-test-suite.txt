@@ -1,0 +1,19 @@
+[PASS] T01: Alerts=0
+[PASS] T02: Alerts=0
+[PASS] T03: Count=1 Evidence=5
+[PASS] T04: Count=1 LastId=106
+[PASS] T05: AEG-01=1, AEG-02=0
+[PASS] T06: Alerts=0
+[PASS] T07: NewAlerts=0, SkippedDup=38, Loaded=38
+[PASS] T08: Count=1 Conf=lower-local-only Policy=no_containment_missing_or_unreliable_ip
+[PASS] T09: AEG-03=1, AEG-04=1
+[PASS] T10: AEG-05=1, AEG-06=1
+[PASS] T11: Alerts=1, demoExit=0, negExit=14, records=1
+[PASS] T12: badJsonExit=12, denyWriteExit=20, protectedIpExit=12
+[PASS] T13: AEG-01=1, AEG-02=1
+[PASS] T14: exit=0 status=dry_run_disabled
+[PASS] T04b: AEG-01=1, AEG-02=0
+[33;1mWARNING: Parameter 'NoTypeInformation' is obsolete. This parameter is obsolete and has no effect. The default behavior is to not include type information. Use -IncludeTypeInformation to include type information.[0m
+
+Wrote updated test matrix to /home/antigravity/AegisID/tests/test-matrix.csv
+AegisID Offline Test Suite PASSED (15/15 offline checks PASS; 6 live checks PENDING).
