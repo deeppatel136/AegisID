@@ -32,14 +32,14 @@ AegisID Correlation Summary
   - AEG-02 | HIGH | 2026-01-01T09:06:00Z | LAB-WIN01 | user=student01 | ip=192.0.2.10 | evidence=wcs-101,wcs-102,wcs-103,wcs-104,wcs-105,wcs-106
 
 [4/5] Testing Record-Only Active Response via STDIN JSON (DEMO-01)...
-      First call  : {"containment_allowed":false,"endpoint_alias":"LAB-WIN01","source_ip_present":false,"project_id":"DEMO-01","event_ref":"701","status":"recorded","dedup_key":"DEMO-01|LAB-WIN01|701|st***1","masked_target":"st***1","reason":"Harmless DEMO-01 verification record.","action":"record-only","time_utc":"2026-12-29T09:08:44Z","demo_only":true}
-      Second call : {"endpoint_alias":"LAB-WIN01","reason":"Duplicate event reference already recorded.","containment_allowed":false,"action":"record-only","project_id":"DEMO-01","source_ip_present":false,"event_ref":"701","time_utc":"2026-12-29T09:08:44Z","masked_target":"st***1","demo_only":true,"dedup_key":"DEMO-01|LAB-WIN01|701|st***1","status":"duplicate_suppressed"}
+      First call  : {"demo_only":true,"project_id":"DEMO-01","endpoint_alias":"LAB-WIN01","status":"recorded","event_ref":"701","time_utc":"2026-12-29T09:11:09Z","containment_allowed":false,"reason":"Harmless DEMO-01 verification record.","masked_target":"st***1","action":"record-only","dedup_key":"DEMO-01|LAB-WIN01|701|st***1","source_ip_present":false}
+      Second call : {"source_ip_present":false,"project_id":"DEMO-01","status":"duplicate_suppressed","action":"record-only","demo_only":true,"reason":"Duplicate event reference already recorded.","time_utc":"2026-12-29T09:11:09Z","endpoint_alias":"LAB-WIN01","dedup_key":"DEMO-01|LAB-WIN01|701|st***1","event_ref":"701","masked_target":"st***1","containment_allowed":false}
 
 [5/5] Verifying containment safety guards (disabled by default)...
-      Protected IP (192.0.2.1)   : {"status":"rejected","action":"containment","reason":"Source IP matches protected CIDR 192.0.2.1/32."}
-      No approval (203.0.113.50) : {"source_ip":"203.0.113.50","action":"containment","planned_timeout":180,"status":"dry_run_disabled","reason":"Containment is disabled by default. Requires -EnableContainment, -ApprovedByOperator, and -SnapshotConfirmed on disposable VM."}
+      Protected IP (192.0.2.1)   : {"reason":"Source IP matches protected CIDR 192.0.2.1/32.","action":"containment","status":"rejected"}
+      No approval (203.0.113.50) : {"planned_timeout":180,"source_ip":"203.0.113.50","reason":"Containment is disabled by default. Requires -EnableContainment, -ApprovedByOperator, and -SnapshotConfirmed on disposable VM.","action":"containment","status":"dry_run_disabled"}
 
 ==================================================================
-  OFFLINE DEMO COMPLETE — Zero changes made to this computer.
+  OFFLINE DEMO COMPLETE - Zero changes made to this computer.
   Live Wazuh 5.0.0 checks remain honestly marked PENDING.
 ==================================================================

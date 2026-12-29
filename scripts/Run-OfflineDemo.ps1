@@ -87,7 +87,7 @@ try {
     Write-Host ""
 
     Write-Host "==================================================================" -ForegroundColor Cyan
-    Write-Host "  OFFLINE DEMO COMPLETE — Zero changes made to this computer." -ForegroundColor Cyan
+    Write-Host "  OFFLINE DEMO COMPLETE - Zero changes made to this computer." -ForegroundColor Cyan
     Write-Host "  Live Wazuh 5.0.0 checks remain honestly marked PENDING." -ForegroundColor Yellow
     Write-Host "==================================================================" -ForegroundColor Cyan
 }
