@@ -213,6 +213,7 @@ if ([string]::IsNullOrEmpty($InputJson)) {
     }
 }
 
+$InputJson = $InputJson.Trim().TrimStart([char]0xFEFF)
 if ([string]::IsNullOrWhiteSpace($InputJson) -or $InputJson.Length -gt 262144) {
     Write-ResultObject -ExitCode 11 -Record @{
         time_utc   = $nowUtc

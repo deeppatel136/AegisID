@@ -108,7 +108,7 @@ try {
     $rawDup = & $psExe -NoProfile -File $corrScript -InputPath $fixturePath -CheckpointPath $cpFile -EmitJson
     $dup = ($rawDup | Out-String) | ConvertFrom-Json
     Add-TestResult -TestId "T07" -Setup "Checkpoint replay" -InputDesc "Full fixture replayed against saved checkpoint" `
-        -Expected "0 new alerts, duplicates skipped" -Actual "NewAlerts=$($dup.alert_count), SkippedDup=$($dup.skipped_duplicates)" `
+        -Expected "0 new alerts, duplicates skipped" -Actual "NewAlerts=$($dup.alert_count), SkippedDup=$($dup.skipped_duplicates), Loaded=$($dup.checkpoint_loaded_seen)" `
         -Passed ($dup.alert_count -eq 0 -and $dup.skipped_duplicates -ge 30)
 
     # T08: Missing source IP -> lower-local-only confidence, no containment
@@ -138,21 +138,22 @@ try {
     $arOutDir = Join-Path $tmpDir "ar-out"
     $demoPayload = '{"command":"enable","wazuh":{"agent":{"id":"001","name":"LAB-WIN01"},"rule":{"tags":["aegisid.id.demo-01","aegisid.demo"]}},"event":{"id":"701","code":"1"},"process":{"executable":"C:\\Windows\\System32\\notepad.exe","command_line":"notepad.exe C:\\Lab\\AegisID-Demo.txt"},"user":{"name":"student01"}}'
     $negPayload = '{"command":"enable","wazuh":{"agent":{"id":"001","name":"LAB-WIN01"}},"event":{"id":"702","code":"1"},"process":{"executable":"C:\\Windows\\System32\\notepad.exe","command_line":"notepad.exe C:\\Lab\\homework.txt"},"user":{"name":"student01"}}'
-    $arDemoRaw = & $psExe -NoProfile -File $arScript -InputJson $demoPayload -OutputDir $arOutDir -ConfigPath $arConfig
+    $arDemoRaw = $demoPayload | & $psExe -NoProfile -File $arScript -OutputDir $arOutDir -ConfigPath $arConfig
     $arDemoExit = $LASTEXITCODE
-    $arNegRaw = & $psExe -NoProfile -File $arScript -InputJson $negPayload -OutputDir $arOutDir -ConfigPath $arConfig
+    $arNegRaw = $negPayload | & $psExe -NoProfile -File $arScript -OutputDir $arOutDir -ConfigPath $arConfig
     $arNegExit = $LASTEXITCODE
-    $persistedCount = @(Get-Content (Join-Path $arOutDir "aegisid-responses.jsonl")).Count
+    $respFile = Join-Path $arOutDir "aegisid-responses.jsonl"
+    $persistedCount = if (Test-Path -LiteralPath $respFile) { @(Get-Content -LiteralPath $respFile).Count } else { 0 }
     Add-TestResult -TestId "T11" -Setup "DEMO-01 correlation + AR handler" -InputDesc "Notepad AegisID-Demo.txt vs homework.txt" `
         -Expected "1 DEMO-01 alert (demo_only=true), 1 AR record" -Actual "Alerts=$($demoAlerts.Count), demoExit=$arDemoExit, negExit=$arNegExit, records=$persistedCount" `
         -Passed ($demoAlerts.Count -eq 1 -and $demoAlerts[0].demo_only -eq $true -and $arDemoExit -eq 0 -and $arNegExit -eq 14 -and $persistedCount -eq 1)
 
     # T12: Invalid response JSON, denied write path, and protected destination IP
-    $badRaw = & $psExe -NoProfile -File $arScript -InputJson "{bad" -OutputDir $arOutDir -ConfigPath $arConfig
+    $badRaw = "{bad" | & $psExe -NoProfile -File $arScript -OutputDir $arOutDir -ConfigPath $arConfig
     $badExit = $LASTEXITCODE
     $blockFile = Join-Path $tmpDir "blocker.txt"
     Set-Content -Path $blockFile -Value "x"
-    $denyRaw = & $psExe -NoProfile -File $arScript -InputJson $demoPayload -OutputDir $blockFile -ConfigPath $arConfig
+    $denyRaw = $demoPayload | & $psExe -NoProfile -File $arScript -OutputDir $blockFile -ConfigPath $arConfig
     $denyExit = $LASTEXITCODE
     $protRaw = & $psExe -NoProfile -File $fwScript -SourceIp "192.0.2.1"
     $protExit = $LASTEXITCODE

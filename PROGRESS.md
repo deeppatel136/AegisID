@@ -30,10 +30,10 @@ Last updated: **2026-12-29** (workspace scaffolding session)
 
 | Checkpoint | Status | What Is Needed |
 | --- | --- | --- |
-| C1: Event Viewer 4624 Logon Type | **PENDING** | Open Event Viewer > Windows Logs > Security, filter `4624`, report the `Logon Type` number and what triggered it (no usernames/SIDs/IPs). |
-| C2: Laptop hardware & virtualization inventory | **PENDING** | Run read-only PowerShell check (`scripts/Inspect-WindowsLabReadOnly.ps1` or commands in chat) for RAM, free disk, logical CPUs, virtualization, Windows edition, existing VMs. |
-| C3: Existing Wazuh check | **PENDING** | Confirm whether Wazuh 4.x or 5.x is already installed anywhere (VM or Windows agent). |
-| C4: VirtualBox Ubuntu 24.04 + Host-Only network + snapshots | **PENDING** | After C2 confirms capacity. |
+| C1: Event Viewer 4624 Logon Type | **PENDING** | Open Event Viewer > Windows Logs > Security, filter `4624`, report the `Logon Type` number and what triggered it (no usernames/SIDs/IPs). Non-admin shell could not read Security log. |
+| C2: Laptop hardware & virtualization inventory | **Lab-verified (follow-up check)** | Windows 11 Home SL (Build 26300), PS `5.1.26100.10248`, `15.7 GB` RAM, `12` CPUs, `C:` `17.6 GB` free (too small for VM), **`D:` `184.4 GB` free** (use `D:` for VMs!), VirtualBox `7.2.20` (1 existing VM). **Verify `HW Virt Enabled: False`** (BIOS VT-x/AMD-V vs Hyper-V/Core Isolation). |
+| C3: Existing Wazuh check | **Lab-verified (host)** | Host laptop has Wazuh Agent `NOT INSTALLED` and Sysmon `NOT INSTALLED`. Confirm existing 1 VirtualBox VM does not run Wazuh 4.x. |
+| C4: VirtualBox Ubuntu 24.04 + Host-Only network + snapshots | **PENDING** | Store VM on **`D:\`**, confirm virtualization works first. |
 | C5: Wazuh 5.0.0 all-in-one install & health check | **PENDING** | After C4. |
 | C6: Windows Agent enrollment (`1517/TCP`) | **PENDING** | After C5. |
 | C7: Sysmon Event 1 & live WCS field verification | **PENDING** | Verify actual `event.code`, `LogonType` (issue #41183), SID fields, and `wazuh-events-v5-system-activity` mapping. |
@@ -43,9 +43,10 @@ Last updated: **2026-12-29** (workspace scaffolding session)
 
 ## Blockers
 
-- None for offline work.
-- Live lab tasks are blocked on **C1 (Event 4624 Logon Type)**, **C2 (Hardware inventory)**, and **C3 (Existing Wazuh status)**.
+- **Windows PowerShell 5.1 fixes pushed**: Switched JSON test passing from `-InputJson` argv to STDIN (avoids PS 5.1 quote stripping) and hardened checkpoint JSON UTF-8 no-BOM I/O. Waiting for student `git pull` + re-run confirmation.
+- Live lab blocked on **C1 (Event 4624 Logon Type)**, verifying **`HW Virt Enabled: False`** (Hyper-V/BIOS), and confirming whether the **1 existing VirtualBox VM** already has Wazuh.
 
 ## Next Action
 
-Complete **Checkpoint C1** (Event 4624 Logon Type) and **Checkpoint C2/C3** (read-only laptop hardware & existing Wazuh check) and share only the redacted summary values.
+1. Pull latest fixes (`git pull`) and re-run `self-test.ps1` + `Run-AegisIdTests.ps1` in Windows CMD/PowerShell.
+2. Check Event `4624` `Logon Type` (C1) and confirm whether VirtualBox virtualization works (and what OS the 1 existing VM runs).

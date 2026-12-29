@@ -22,12 +22,12 @@ function Assert-Case {
         [switch]$DryRun,
         [switch]$EvalContainment
     )
-    $argList = @("-NoProfile", "-File", $handler, "-InputJson", $JsonInput, "-OutputDir", $OutDir, "-ConfigPath", $config)
+    $argList = @("-NoProfile", "-File", $handler, "-OutputDir", $OutDir, "-ConfigPath", $config)
     if ($DryRun) { $argList += "-DryRun" }
     if ($EvalContainment) { $argList += "-EvaluateContainmentDecision" }
 
     $exe = (Get-Process -Id $PID).Path
-    $rawOut = & $exe @argList 2>&1
+    $rawOut = $JsonInput | & $exe @argList 2>&1
     $exitCode = $LASTEXITCODE
     $outText = ($rawOut | Out-String).Trim()
     $parsed = $null
@@ -63,7 +63,8 @@ try {
     Set-Content -Path $blockerFile -Value "block"
     Assert-Case -Name "Denied/invalid output path fails safely" -JsonInput $aeg04MissingIp -ExpectedExit 20 -ExpectedStatus "write_error" -OutDir $blockerFile
 
-    $records = @(Get-Content (Join-Path $tmpDir "aegisid-responses.jsonl"))
+    $respFile = Join-Path $tmpDir "aegisid-responses.jsonl"
+    $records = if (Test-Path -LiteralPath $respFile) { @(Get-Content -LiteralPath $respFile) } else { @() }
     if ($records.Count -ne 2) {
         Write-Host "[FAIL] Expected exactly 2 persisted records (DEMO-01 + AEG-04), got $($records.Count)" -ForegroundColor Red
         $failures++

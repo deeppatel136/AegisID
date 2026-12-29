@@ -220,13 +220,28 @@ $openEpisodes = @{}
 $skippedInvalid = 0
 $skippedDuplicates = 0
 
+$checkpointLoadedSeen = 0
 if (-not [string]::IsNullOrWhiteSpace($CheckpointPath) -and (Test-Path -LiteralPath $CheckpointPath)) {
-    $cp = Get-Content -LiteralPath $CheckpointPath -Raw | ConvertFrom-Json
-    foreach ($id in @(Get-Prop $cp @("seen_event_ids"))) {
-        if ($id) { [void]$seenEventIds.Add([string]$id) }
-    }
-    foreach ($ak in @(Get-Prop $cp @("emitted_alert_keys"))) {
-        if ($ak) { [void]$emittedAlertKeys.Add([string]$ak) }
+    $cpRaw = [System.IO.File]::ReadAllText($CheckpointPath, [System.Text.UTF8Encoding]::new($false)).Trim().TrimStart([char]0xFEFF)
+    if (-not [string]::IsNullOrWhiteSpace($cpRaw)) {
+        $cp = $cpRaw | ConvertFrom-Json
+        $seenProp = $cp.PSObject.Properties["seen_event_ids"]
+        if ($null -ne $seenProp -and $null -ne $seenProp.Value) {
+            foreach ($id in @($seenProp.Value)) {
+                if (-not [string]::IsNullOrWhiteSpace([string]$id)) {
+                    [void]$seenEventIds.Add([string]$id)
+                    $checkpointLoadedSeen++
+                }
+            }
+        }
+        $akProp = $cp.PSObject.Properties["emitted_alert_keys"]
+        if ($null -ne $akProp -and $null -ne $akProp.Value) {
+            foreach ($ak in @($akProp.Value)) {
+                if (-not [string]::IsNullOrWhiteSpace([string]$ak)) {
+                    [void]$emittedAlertKeys.Add([string]$ak)
+                }
+            }
+        }
     }
 }
 
@@ -491,16 +506,18 @@ if (-not [string]::IsNullOrWhiteSpace($CheckpointPath)) {
     if ($cpDir -and -not (Test-Path -LiteralPath $cpDir)) {
         New-Item -ItemType Directory -Path $cpDir -Force | Out-Null
     }
-    $seenArr = New-Object string[] $seenEventIds.Count
-    $seenEventIds.CopyTo($seenArr)
-    $alertKeyArr = New-Object string[] $emittedAlertKeys.Count
-    $emittedAlertKeys.CopyTo($alertKeyArr)
+    $seenList = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($s in $seenEventIds) { $seenList.Add([string]$s) }
+    $akList = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($k in $emittedAlertKeys) { $akList.Add([string]$k) }
+
     $cpData = [ordered]@{
         updated_utc        = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
-        seen_event_ids     = $seenArr
-        emitted_alert_keys = $alertKeyArr
+        seen_event_ids     = $seenList.ToArray()
+        emitted_alert_keys = $akList.ToArray()
     }
-    $cpData | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $CheckpointPath -Encoding UTF8
+    $cpJson = $cpData | ConvertTo-Json -Depth 4 -Compress
+    [System.IO.File]::WriteAllText($CheckpointPath, $cpJson, [System.Text.UTF8Encoding]::new($false))
 }
 
 $threatCount = 0
@@ -510,13 +527,14 @@ foreach ($a in $alerts) {
 }
 
 $result = [ordered]@{
-    processed_events   = $sortedEvents.Count
-    skipped_duplicates = $skippedDuplicates
-    skipped_invalid    = $skippedInvalid
-    alert_count        = $alerts.Count
-    threat_alert_count = $threatCount
-    demo_alert_count   = $demoCount
-    alerts             = $alerts.ToArray()
+    processed_events       = $sortedEvents.Count
+    skipped_duplicates     = $skippedDuplicates
+    skipped_invalid        = $skippedInvalid
+    checkpoint_loaded_seen = $checkpointLoadedSeen
+    alert_count            = $alerts.Count
+    threat_alert_count     = $threatCount
+    demo_alert_count       = $demoCount
+    alerts                 = $alerts.ToArray()
 }
 
 $jsonOut = $result | ConvertTo-Json -Depth 8

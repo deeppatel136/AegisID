@@ -9,11 +9,11 @@ Record the **exact** versions verified in official documentation and installed i
 | **Wazuh Dashboard** | `5.0.0` | `PENDING` | Doc-verified only | `dpkg -l \| grep wazuh-dashboard` |
 | **Wazuh Agent (Windows)** | `5.0.0` (keep aligned with server) | `PENDING` | Doc-verified only | `(Get-Item 'C:\Program Files (x86)\ossec-agent\wazuh-agent.exe').VersionInfo.ProductVersion` |
 | **Ubuntu Server** | `24.04 LTS` (64-bit x86_64) | `PENDING` | Supported by 5.0.0 quickstart | `lsb_release -a` |
-| **VirtualBox** | Latest supported 7.x | `PENDING` | Pending host check | `VBoxManage --version` |
-| **Windows Host Laptop** | Windows 11 (or 10 — record exact build) | `PENDING` | Pending host check | `systeminfo` / `Get-ComputerInfo` |
-| **Windows Lab VM** | Windows 11 Evaluation/Licensed | `PENDING` | Pending capacity check | `winver` |
-| **Microsoft Sysmon** | Latest from Sysinternals | `PENDING` | Pending VM install | `Sysmon64.exe -c` |
-| **PowerShell (Host/VM)** | 5.1 (built-in) and/or 7.x | `PENDING` | Pending host check | `$PSVersionTable.PSVersion` |
+| **VirtualBox** | Latest supported 7.x | `7.2.20r175154` | Host-verified (1 existing VM) | `VBoxManage --version` |
+| **Windows Host Laptop** | Windows 11 | `Windows 11 Home SL (Build 26300)` | Host-verified (15.7 GB RAM, 12 CPUs, C: 17.6 GB free, D: 184.4 GB free; `VirtualizationFirmwareEnabled=False` to check!) | `Inspect-WindowsLabReadOnly.ps1` |
+| **Windows Lab VM** | Windows 11 Evaluation/Licensed | `PENDING` | Pending virtualization & RAM decision | `winver` |
+| **Microsoft Sysmon** | Latest from Sysinternals | `NOT INSTALLED` | Host-verified | `Sysmon64.exe -c` |
+| **PowerShell (Host/VM)** | 5.1 (built-in) and/or 7.x | `5.1.26100.10248` | Host-verified | `$PSVersionTable.PSVersion` |
 | **Offline Dev Test Runner** | PowerShell `7.7.1` (Linux x64) | `7.7.1` | Verified in workspace | `pwsh --version` |
 | **Offline Validator** | Python `3.12` + `PyYAML` | `3.12` | Verified in workspace | `python3 --version` |
 

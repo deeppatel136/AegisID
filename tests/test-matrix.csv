@@ -5,7 +5,7 @@
 "T04","Worked example (09:06Z)","Matching 4624 type 3 two min after 5th failure","1 AEG-02 high with ordered evidence ending in 106","Count=1 LastId=106","PASS","Offline (pwsh 7.7.1)","tests/Run-AegisIdTests.ps1"
 "T05","Boundary & ordering check","4624 before burst, type 5 at +2m, type 3 at +11m","1 AEG-01, 0 AEG-02","AEG-01=1, AEG-02=0","PASS","Offline (pwsh 7.7.1)","tests/Run-AegisIdTests.ps1"
 "T06","Identity separation","5x 4625 split across user/host/IP/blank","0 alerts","Alerts=0","PASS","Offline (pwsh 7.7.1)","tests/Run-AegisIdTests.ps1"
-"T07","Checkpoint replay","Full fixture replayed against saved checkpoint","0 new alerts, duplicates skipped","NewAlerts=0, SkippedDup=38","PASS","Offline (pwsh 7.7.1)","tests/Run-AegisIdTests.ps1"
+"T07","Checkpoint replay","Full fixture replayed against saved checkpoint","0 new alerts, duplicates skipped","NewAlerts=0, SkippedDup=38, Loaded=38","PASS","Offline (pwsh 7.7.1)","tests/Run-AegisIdTests.ps1"
 "T08","Local no-IP fixture","5x 4625 type 2 with empty source_ip","1 AEG-01 lower-local-only, no containment","Count=1 Conf=lower-local-only Policy=no_containment_missing_or_unreliable_ip","PASS","Offline (pwsh 7.7.1)","tests/Run-AegisIdTests.ps1"
 "T09","Account & group lifecycle","4720 + 4732(544) + 4732(545)","1 AEG-03 (actor!=target), 1 AEG-04 (544 only)","AEG-03=1, AEG-04=1","PASS","Offline (pwsh 7.7.1)","tests/Run-AegisIdTests.ps1"
 "T10","Lockout & Sysmon parent check","4740 + normal PS + synthetic-parent PS","1 AEG-05, 1 AEG-06 (normal PS ignored)","AEG-05=1, AEG-06=1","PASS","Offline (pwsh 7.7.1)","tests/Run-AegisIdTests.ps1"
