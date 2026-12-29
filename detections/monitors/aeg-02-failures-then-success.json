@@ -1,0 +1,155 @@
+{
+  "_aegisid_meta": {
+    "project_id": "AEG-02",
+    "severity": "high",
+    "status": "draft_for_live_verification",
+    "notes": [
+      "Adapted from official Wazuh 5.0.0 documentation (detection-workflow.html 'Correlate findings across events').",
+      "IMPORTANT LIMITATION: A Painless bucket aggregation using min/max(@timestamp) can prove a success occurred after the FIRST failure in a 15-minute window, NOT strictly after the 5th failure without scripting over individual hits.",
+      "Therefore, pair this native monitor with scripts/Invoke-AegisIdCorrelation.ps1, which strictly verifies: 5 distinct 4625 in 5m -> matching 4624 AFTER the 5th failure and within +10m, excluding service logon type 5."
+    ]
+  },
+  "name": "AegisID AEG-02 - Failed Logons Followed by Success (15m Window)",
+  "type": "monitor",
+  "monitor_type": "bucket_level_monitor",
+  "enabled": true,
+  "schedule": {
+    "period": {
+      "interval": 1,
+      "unit": "MINUTES"
+    }
+  },
+  "inputs": [
+    {
+      "search": {
+        "indices": [
+          "wazuh-findings-v5-system-activity"
+        ],
+        "query": {
+          "size": 0,
+          "query": {
+            "bool": {
+              "filter": [
+                {
+                  "range": {
+                    "@timestamp": {
+                      "gte": "{{period_end}}||-15m",
+                      "lte": "{{period_end}}",
+                      "format": "epoch_millis"
+                    }
+                  }
+                },
+                {
+                  "terms": {
+                    "event.code": [
+                      "4625",
+                      "4624"
+                    ]
+                  }
+                },
+                {
+                  "exists": {
+                    "field": "user.target.name"
+                  }
+                },
+                {
+                  "exists": {
+                    "field": "source.ip"
+                  }
+                }
+              ]
+            }
+          },
+          "aggregations": {
+            "composite_agg": {
+              "composite": {
+                "size": 1000,
+                "sources": [
+                  {
+                    "source_ip": {
+                      "terms": {
+                        "field": "source.ip"
+                      }
+                    }
+                  },
+                  {
+                    "agent_name": {
+                      "terms": {
+                        "field": "wazuh.agent.name"
+                      }
+                    }
+                  },
+                  {
+                    "target_user": {
+                      "terms": {
+                        "field": "user.target.name"
+                      }
+                    }
+                  }
+                ]
+              },
+              "aggs": {
+                "failed": {
+                  "filter": {
+                    "term": {
+                      "event.code": "4625"
+                    }
+                  },
+                  "aggs": {
+                    "distinct_failures": {
+                      "cardinality": {
+                        "field": "event.id"
+                      }
+                    },
+                    "last_failure": {
+                      "max": {
+                        "field": "@timestamp"
+                      }
+                    }
+                  }
+                },
+                "succeeded": {
+                  "filter": {
+                    "term": {
+                      "event.code": "4624"
+                    }
+                  },
+                  "aggs": {
+                    "last_success": {
+                      "max": {
+                        "field": "@timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "bucket_level_trigger": {
+        "name": "AEG-02 >= 5 distinct failures followed by matching success",
+        "severity": "2",
+        "condition": {
+          "buckets_path": {
+            "failed_count": "failed>distinct_failures",
+            "succeeded_count": "succeeded._count",
+            "last_failure": "failed>last_failure",
+            "last_success": "succeeded>last_success"
+          },
+          "parent_bucket_path": "composite_agg",
+          "script": {
+            "source": "params.failed_count >= 5 && params.succeeded_count >= 1 && params.last_success > params.last_failure && (params.last_success - params.last_failure) <= 600000",
+            "lang": "painless"
+          },
+          "gap_policy": "skip"
+        },
+        "actions": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# AegisID Rule AEG-03: Local User Account Created (Windows Security Event 4720)
+# Target Wazuh version: 5.0.0 (Sigma format for Security Analytics)
+# Replace <INTEGRATION_TITLE> with your exact Draft space integration title before uploading.
+# Note: Content Manager reassigns `id` on create; use tag `aegisid.id.aeg-03` or title for stable filtering.
+
+id: 11111111-2222-4333-8444-000000000003
+status: experimental
+level: medium
+enabled: true
+metadata:
+  title: "AegisID AEG-03 - Windows User Account Created"
+  author: "AegisID Project Team (B.Tech IT)"
+  date: "2026-12-29"
+  modified: "2026-12-29"
+  description: >-
+    Detects creation of a local Windows user account (Security Event ID 4720).
+    Review actor (user.name) and newly created target account (user.target.name)
+    separately against approved change records.
+  references:
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720
+    - https://attack.mitre.org/techniques/T1136/001/
+  supports:
+    - "Windows 11 Lab Endpoint (Security Event Log)"
+tags:
+  - aegisid
+  - aegisid.id.aeg-03
+  - aegisid.live
+  - attack.persistence
+  - attack.t1136
+  - attack.t1136.001
+logsource:
+  category: process_creation
+  product: "<INTEGRATION_TITLE>"
+detection:
+  selection:
+    event.code: "4720"
+  condition: selection
+falsepositives:
+  - "Approved IT onboarding or scheduled account provisioning"
+  - "Authorized lab testing and setup scripts"
+mitre:
+  tactic:
+    id:
+      - TA0003
+    name:
+      - Persistence
+  technique:
+    id:
+      - T1136
+    name:
+      - Create Account
+  subtechnique:
+    id:
+      - T1136.001
+    name:
+      - Local Account
+compliance:
+  nist_800_53:
+    - AC-2
+    - AU-6

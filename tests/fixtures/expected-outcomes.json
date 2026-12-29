@@ -1,0 +1,19 @@
+{
+  "fixture": "synthetic-events.jsonl",
+  "expected_counts": {
+    "AEG-01": 3,
+    "AEG-02": 1,
+    "AEG-03": 1,
+    "AEG-04": 1,
+    "AEG-05": 1,
+    "AEG-06": 1,
+    "DEMO-01": 1
+  },
+  "expected_threat_alert_count": 8,
+  "expected_demo_alert_count": 1,
+  "notes": [
+    "AEG-01 == 3 episodes: student01 (09:04Z), student_late (10:05Z), and student_local (12:02Z, lower-local-only).",
+    "AEG-02 == 1 episode: student01 only (09:06Z, strictly after 5th failure at 09:04Z). student_late must NOT fire AEG-02 because 4624 at 10:00Z is before failures, 10:07Z is LogonType 5 (service), and 10:16Z is >10m after 5th failure.",
+    "T01 normal logons, T02 four failures, T06 split identities, ordinary group S-1-5-32-545, routine PowerShell from explorer.exe, and Notepad opening homework.txt must generate 0 alerts."
+  ]
+}

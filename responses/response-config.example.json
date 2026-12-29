@@ -1,0 +1,17 @@
+{
+  "mode": "record-only",
+  "dry_run": false,
+  "output_dir": "C:\\AegisID-Responses",
+  "eligible_project_ids": ["AEG-04", "DEMO-01"],
+  "containment_enabled": false,
+  "protected_cidrs": [
+    "127.0.0.0/8",
+    "::1/128",
+    "0.0.0.0/32",
+    "::/128",
+    "192.0.2.1/32",
+    "192.0.2.2/32",
+    "192.0.2.100/32"
+  ],
+  "rollback_note": "To remove optional firewall rules on a disposable VM: Get-NetFirewallRule -DisplayName 'AEGISID-TEMP-BLOCK-*' | Remove-NetFirewallRule"
+}

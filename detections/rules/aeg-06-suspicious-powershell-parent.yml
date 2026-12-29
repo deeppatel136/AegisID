@@ -1,0 +1,78 @@
+# AegisID Rule AEG-06: PowerShell Spawned From Unusual Parent Process (Sysmon Event 1)
+# Target Wazuh version: 5.0.0 (Sigma format for Security Analytics)
+# Replace <INTEGRATION_TITLE> with your exact Draft space integration title before uploading.
+# VERIFY ON LIVE VM: Confirm exact WCS field path for Sysmon ParentImage
+# (expected process.parent.executable or process.parent.name).
+# Normal PowerShell launches (from explorer.exe, WindowsTerminal.exe, cmd.exe, vscode)
+# MUST NOT match this rule.
+
+id: 11111111-2222-4333-8444-000000000006
+status: experimental
+level: high
+enabled: true
+metadata:
+  title: "AegisID AEG-06 - PowerShell Launched From Unusual Parent"
+  author: "AegisID Project Team (B.Tech IT)"
+  date: "2026-12-29"
+  modified: "2026-12-29"
+  description: >-
+    Flags PowerShell process creation (Sysmon Event ID 1) when spawned by an unusual
+    parent process such as an Office document handler, scripting host, HTML application
+    host, or AegisID's documented synthetic test parent. Routine interactive PowerShell
+    launches must not alert.
+  references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+    - https://attack.mitre.org/techniques/T1059/001/
+  supports:
+    - "Windows 11 Lab Endpoint (Microsoft-Windows-Sysmon/Operational)"
+tags:
+  - aegisid
+  - aegisid.id.aeg-06
+  - attack.execution
+  - attack.t1059
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: "<INTEGRATION_TITLE>"
+detection:
+  selection_sysmon:
+    event.dataset: "sysmon"
+    event.code: "1"
+  selection_ps:
+    process.executable|endswith:
+      - "\\powershell.exe"
+      - "\\pwsh.exe"
+  selection_parent:
+    process.parent.executable|endswith:  # VERIFY ON LIVE VM against actual _mapping
+      - "\\winword.exe"
+      - "\\excel.exe"
+      - "\\powerpnt.exe"
+      - "\\outlook.exe"
+      - "\\wscript.exe"
+      - "\\cscript.exe"
+      - "\\mshta.exe"
+      - "\\aegisid-synthetic-parent.exe"
+  condition: selection_sysmon and selection_ps and selection_parent
+falsepositives:
+  - "Approved enterprise Office macros or legacy automation wrappers"
+  - "Legitimate IT deployment scripts invoked via wscript/cscript"
+mitre:
+  tactic:
+    id:
+      - TA0002
+    name:
+      - Execution
+  technique:
+    id:
+      - T1059
+    name:
+      - Command and Scripting Interpreter
+  subtechnique:
+    id:
+      - T1059.001
+    name:
+      - PowerShell
+compliance:
+  nist_800_53:
+    - SI-4
+    - AU-6

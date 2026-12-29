@@ -1,0 +1,41 @@
+# AegisID Rule DEMO-01: Harmless Demo Trigger (Notepad opening AegisID-Demo.txt)
+# Target Wazuh version: 5.0.0 (Sigma format for Security Analytics)
+# DEMO ONLY — Exclude tag `aegisid.demo` from all real threat metrics and KPIs!
+# Replace <INTEGRATION_TITLE> with your exact Draft space integration title before uploading.
+
+id: 11111111-2222-4333-8444-00000000d001
+status: test
+level: informational
+enabled: true
+metadata:
+  title: "AegisID DEMO-01 - Notepad Opened Harmless Demo File"
+  author: "AegisID Project Team (B.Tech IT)"
+  date: "2026-12-29"
+  modified: "2026-12-29"
+  description: >-
+    Harmless end-to-end verification rule for the test VM only. Matches when
+    notepad.exe opens AegisID-Demo.txt so the team can verify Sysmon ingestion,
+    detection, dashboard display, and record-only Active Response safely.
+    Excluded from threat metrics via tag aegisid.demo.
+  references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+  supports:
+    - "Windows 11 Disposable Lab VM (LAB-WIN01)"
+tags:
+  - aegisid
+  - aegisid.id.demo-01
+  - aegisid.demo
+  - aegisid.response.record-only
+logsource:
+  category: process_creation
+  product: "<INTEGRATION_TITLE>"
+detection:
+  selection_sysmon:
+    event.dataset: "sysmon"
+    event.code: "1"
+  selection_notepad:
+    process.executable|endswith: "\\notepad.exe"
+    process.command_line|contains: "AegisID-Demo.txt"
+  condition: selection_sysmon and selection_notepad
+falsepositives:
+  - "Expected only during authorized AegisID lab demonstrations"

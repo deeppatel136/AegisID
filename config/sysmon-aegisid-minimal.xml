@@ -1,0 +1,46 @@
+<!--
+  AegisID Minimal Reviewed Sysmon Configuration (Lab Only)
+  Purpose: Collect Process Creation (Event ID 1) ONLY for high-signal AegisID scenarios:
+    - PowerShell launches (for AEG-06 unusual parent checks & benign baseline testing)
+    - Notepad launching AegisID-Demo.txt (for harmless DEMO-01 verification)
+    - whoami.exe (for harmless end-to-end Event Viewer -> Dashboard trace)
+  Privacy design: Intentionally excludes general browser, password manager, and unrelated
+  process command lines to minimize sensitive data exposure.
+  Reference: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <RuleGroup name="AegisID_ProcessCreate" groupRelation="or">
+      <ProcessCreate onmatch="include">
+        <!-- PowerShell engines for AEG-06 detection & benign negative tests -->
+        <Image condition="end with">\powershell.exe</Image>
+        <Image condition="end with">\pwsh.exe</Image>
+        <OriginalFileName condition="is">PowerShell.EXE</OriginalFileName>
+
+        <!-- Harmless DEMO-01 trigger (Notepad opening AegisID-Demo.txt only) -->
+        <Rule groupRelation="and">
+          <Image condition="end with">\notepad.exe</Image>
+          <CommandLine condition="contains">AegisID-Demo.txt</CommandLine>
+        </Rule>
+
+        <!-- Harmless end-to-end pipeline trace tool -->
+        <Image condition="end with">\whoami.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Disable high-volume noisy event types not required by AegisID core -->
+    <RuleGroup name="AegisID_ExcludeNetwork" groupRelation="or">
+      <NetworkConnect onmatch="include" />
+    </RuleGroup>
+    <RuleGroup name="AegisID_ExcludeFileCreate" groupRelation="or">
+      <FileCreate onmatch="include" />
+    </RuleGroup>
+    <RuleGroup name="AegisID_ExcludeRegistry" groupRelation="or">
+      <RegistryEvent onmatch="include" />
+    </RuleGroup>
+    <RuleGroup name="AegisID_ExcludeDns" groupRelation="or">
+      <DnsQuery onmatch="include" />
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

@@ -1,0 +1,78 @@
+{
+  "_aegisid_meta": {
+    "project_id": "AEG-04 & DEMO-01",
+    "purpose": "Wazuh 5.0.0 Active Response Monitor (DocumentLevelTrigger, <=1m interval, per_alert)",
+    "status": "draft_for_live_verification",
+    "notes": [
+      "Per official Wazuh 5.0.0 docs: Active Response monitors MUST target wazuh-findings-v5-*, use interval <= 1 minute (cron NOT supported), DocumentLevelTrigger ONLY, and per_alert scope ONLY.",
+      "Do NOT attach Active Response directly to an aggregation/bucket monitor (AEG-01/AEG-02).",
+      "Replace <ACTIVE_RESPONSE_ACTION_ID> with the ID created under Explore > Active Responses.",
+      "CRITICAL API REQUIREMENT: message_template MUST be '{{ctx.alerts.0.related_doc_ids}}', otherwise the AR action will NOT run even if an alert is created."
+    ]
+  },
+  "name": "AegisID AR - Record-Only Response (AEG-04 & DEMO-01)",
+  "type": "monitor",
+  "monitor_type": "doc_level_monitor",
+  "enabled": false,
+  "schedule": {
+    "period": {
+      "interval": 1,
+      "unit": "MINUTES"
+    }
+  },
+  "inputs": [
+    {
+      "doc_level_input": {
+        "description": "Select AEG-04 (admin group add) and DEMO-01 (harmless Notepad demo) findings",
+        "indices": [
+          "wazuh-findings-v5-system-activity"
+        ],
+        "queries": [
+          {
+            "id": "aegisid_aeg04",
+            "name": "aegisid_aeg04",
+            "query": "wazuh.rule.tags:\"aegisid.id.aeg-04\"",
+            "tags": ["aegisid_record_only"]
+          },
+          {
+            "id": "aegisid_demo01",
+            "name": "aegisid_demo01",
+            "query": "wazuh.rule.tags:\"aegisid.id.demo-01\"",
+            "tags": ["aegisid_record_only"]
+          }
+        ]
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "document_level_trigger": {
+        "name": "AegisID record-only trigger",
+        "severity": "3",
+        "condition": {
+          "script": {
+            "source": "query[tag=aegisid_record_only]",
+            "lang": "painless"
+          }
+        },
+        "actions": [
+          {
+            "name": "Run aegisid-ar-launcher.cmd (record-only)",
+            "destination_id": "<ACTIVE_RESPONSE_ACTION_ID>",
+            "action_execution_policy": {
+              "action_execution_scope": {
+                "per_alert": {
+                  "actionable_alerts": ["CREATED"]
+                }
+              }
+            },
+            "message_template": {
+              "source": "{{ctx.alerts.0.related_doc_ids}}",
+              "lang": "mustache"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+# AegisID Rule AEG-05: User Account Locked Out (Security Event 4740)
+# Target Wazuh version: 5.0.0 (Sigma format for Security Analytics)
+# Replace <INTEGRATION_TITLE> with your exact Draft space integration title before uploading.
+# Note: Recorded on local SAM host for local accounts, or on PDC Emulator DC for domain accounts.
+# Do NOT intentionally lock out daily-use accounts; validate with synthetic fixtures.
+
+id: 11111111-2222-4333-8444-000000000005
+status: experimental
+level: medium
+enabled: true
+metadata:
+  title: "AegisID AEG-05 - Windows Account Locked Out"
+  author: "AegisID Project Team (B.Tech IT)"
+  date: "2026-12-29"
+  modified: "2026-12-29"
+  description: >-
+    Detects Windows Security Event ID 4740 indicating a user account was locked out
+    due to excessive failed authentication attempts or lockout policy enforcement.
+    Inspect available caller computer / source context.
+  references:
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4740
+    - https://attack.mitre.org/techniques/T1110/
+  supports:
+    - "Windows 11 Lab Endpoint (local SAM) / AD PDC Emulator (domain accounts)"
+tags:
+  - aegisid
+  - aegisid.id.aeg-05
+  - attack.credential-access
+  - attack.t1110
+logsource:
+  category: authentication
+  product: "<INTEGRATION_TITLE>"
+detection:
+  selection:
+    event.code: "4740"
+  condition: selection
+falsepositives:
+  - "Stale cached credentials on a mapped drive, phone, or VPN client after password rotation"
+  - "User repeatedly mistyping a password with Caps Lock enabled"
+mitre:
+  tactic:
+    id:
+      - TA0006
+    name:
+      - Credential Access
+  technique:
+    id:
+      - T1110
+    name:
+      - Brute Force
+compliance:
+  nist_800_53:
+    - AC-7
+    - AU-6

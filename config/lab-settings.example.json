@@ -1,0 +1,50 @@
+{
+  "project": "AegisID",
+  "schema_version": "1.0",
+  "display_timezone": "Asia/Kolkata",
+  "storage_timezone": "UTC",
+  "target_wazuh_version": "5.0.0",
+  "demo_marker": "AegisID-Demo.txt",
+  "thresholds": {
+    "aeg01_failed_logon_count": 5,
+    "aeg01_window_minutes": 5,
+    "aeg01_cooldown_minutes": 10,
+    "aeg02_followup_window_minutes": 10,
+    "aeg02_compatible_failure_logon_types": [2, 3, 7, 10],
+    "aeg02_excluded_service_logon_types": [5]
+  },
+  "administrators_group_sid": "S-1-5-32-544",
+  "unusual_powershell_parents": [
+    "winword.exe",
+    "excel.exe",
+    "powerpnt.exe",
+    "outlook.exe",
+    "wscript.exe",
+    "cscript.exe",
+    "mshta.exe",
+    "aegisid-synthetic-parent.exe"
+  ],
+  "response": {
+    "mode": "record-only",
+    "dry_run": false,
+    "output_dir": "C:\\AegisID-Responses",
+    "eligible_project_ids": ["AEG-04", "DEMO-01"],
+    "firewall_containment": {
+      "enabled": false,
+      "require_explicit_approval": true,
+      "allowed_vm_names": ["LAB-WIN01"],
+      "allowed_test_source_ip": "",
+      "timeout_seconds": 180,
+      "protected_cidrs": [
+        "127.0.0.0/8",
+        "::1/128",
+        "0.0.0.0/32",
+        "::/128",
+        "192.0.2.1/32",
+        "192.0.2.2/32",
+        "192.0.2.100/32"
+      ]
+    }
+  },
+  "notes": "All IPs above use RFC 5737 documentation space (192.0.2.0/24). Replace locally only on disposable lab VMs; never commit real lab/home IPs."
+}

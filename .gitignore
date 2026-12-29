@@ -1,0 +1,57 @@
+# Secrets, certificates, credentials, and environment files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.csr
+*.kdbx
+wazuh-install-files.tar
+wazuh-passwords.txt
+*secret*
+*token*
+*credential*
+
+# Raw logs, private exports, and unredacted evidence
+*.evtx
+*.etl
+*.pcap
+*.pcapng
+*.raw
+evidence/raw/
+evidence/unredacted/
+responses/output/
+responses/logs/
+*.checkpoint.json
+tests/results/local-*.csv
+
+# Virtual machines and large binaries
+*.ova
+*.ovf
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.iso
+*.zip
+*.tar.gz
+*.msi
+*.exe
+
+# Local backups containing host config
+backups/
+*.bak
+ossec.conf.local
+auditpol-backup.csv
+
+# IDE and OS junk
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/

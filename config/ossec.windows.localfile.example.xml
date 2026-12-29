@@ -1,0 +1,38 @@
+<!--
+  AegisID Insertion Snippet for Wazuh 5.x Windows Agent ossec.conf
+  Target file on Windows endpoint:
+    C:\Program Files (x86)\ossec-agent\ossec.conf
+
+  IMPORTANT:
+  1. Back up ossec.conf FIRST before editing.
+  2. Do NOT replace the whole <ossec_config> block — INSERT only the missing elements below
+     inside the existing <ossec_config> ... </ossec_config> tags.
+  3. Wazuh 5.0.0 already collects Application, Security, and System by default.
+     Verify your existing Security <localfile> block does NOT duplicate this channel.
+     Official docs note the default Security query excludes 13 noisy IDs
+     (5145, 5156, 5447, 4656, 4658, 4663, 4660, 4670, 4690, 4703, 4907, 5152, 5157).
+     None of AegisID's IDs (4624, 4625, 4720, 4732, 4740) are excluded.
+  4. Replace placeholder IPs (<...>) with your actual private lab addresses locally only.
+  5. Restart the service after editing: Restart-Service -Name WazuhSvc
+-->
+<ossec_config>
+
+  <!-- ADD THIS BLOCK to collect Microsoft Sysmon Event ID 1 -->
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <!--
+    ACTIVE RESPONSE ALLOWLIST (Wazuh 5.x syntax: <allowlist>, replaces 4.x <white_list>)
+    Wazuh 5.x automatically excludes the manager IP, 127.0.0.0/8, ::1, 0.0.0.0, and ::.
+    Add your Host laptop IP, gateway, DNS, and any admin workstation here.
+    Hostnames, "any", and negated values (!IP) are ERRORS and will stop the agent starting!
+  -->
+  <active-response>
+    <disabled>no</disabled>
+    <allowlist>192.0.2.1</allowlist>
+    <allowlist>192.0.2.2</allowlist>
+  </active-response>
+
+</ossec_config>

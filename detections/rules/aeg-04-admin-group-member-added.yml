@@ -1,0 +1,63 @@
+# AegisID Rule AEG-04: Member Added to Built-in Administrators Group (Security Event 4732)
+# Target Wazuh version: 5.0.0 (Sigma format for Security Analytics)
+# Replace <INTEGRATION_TITLE> with your exact Draft space integration title before uploading.
+# VERIFY ON LIVE VM: Confirm the exact WCS field path that stores TargetSid ("S-1-5-32-544")
+# on a decoded Windows Security 4732 document before promoting to Custom!
+# Built-in Administrators SID S-1-5-32-544 is well-known and not personal data.
+
+id: 11111111-2222-4333-8444-000000000004
+status: experimental
+level: high
+enabled: true
+metadata:
+  title: "AegisID AEG-04 - Member Added to Administrators Group"
+  author: "AegisID Project Team (B.Tech IT)"
+  date: "2026-12-29"
+  modified: "2026-12-29"
+  description: >-
+    Detects when a member is added to the security-enabled local Administrators
+    group (SID S-1-5-32-544) via Windows Security Event ID 4732. Ordinary local
+    group additions must NOT trigger this rule. Triggers record-only Active Response
+    after live verification.
+  references:
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4732
+    - https://attack.mitre.org/techniques/T1098/
+  supports:
+    - "Windows 11 Lab Endpoint (Security Event Log)"
+tags:
+  - aegisid
+  - aegisid.id.aeg-04
+  - aegisid.response.record-only
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  category: authentication
+  product: "<INTEGRATION_TITLE>"
+detection:
+  selection_event:
+    event.code: "4732"
+  selection_admin_sid:
+    group.id: "S-1-5-32-544"  # VERIFY ON LIVE VM against actual _mapping
+  condition: selection_event and selection_admin_sid
+falsepositives:
+  - "Approved local administrator delegation during IT maintenance or lab setup"
+  - "Software installers briefly adding a managed account (rare; verify vendor docs)"
+mitre:
+  tactic:
+    id:
+      - TA0003
+      - TA0004
+    name:
+      - Persistence
+      - Privilege Escalation
+  technique:
+    id:
+      - T1098
+    name:
+      - Account Manipulation
+compliance:
+  nist_800_53:
+    - AC-2
+    - AC-6
+    - IR-4
