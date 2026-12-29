@@ -19,9 +19,9 @@ Last updated: **2026-12-29** (workspace scaffolding session)
 | Windows auditing & Sysmon configs (`config/`) | **Generated + Syntax-checked** | Minimal Sysmon XML & `ossec.conf` snippet ready; live apply is PENDING. |
 | Sigma detection rules (`detections/rules/`) | **Generated + Syntax-checked** | `AEG-03`..`AEG-06` + `DEMO-01` YAML; Content Manager live validation & WCS field check PENDING. |
 | Alerting & Active Response monitors (`detections/monitors/`) | **Generated + Syntax-checked** | `AEG-01`, `AEG-02`, and `AR` JSON definitions; live OpenSearch verification PENDING. |
-| Active Response handler (`responses/`) | **Generated + Syntax-checked + Offline-tested** | `responses/self-test.ps1` passed **9/9** checks (`pwsh 7.7.1`). Live Wazuh dispatch PENDING. |
-| Correlation helper (`scripts/Invoke-AegisIdCorrelation.ps1`) | **Generated + Syntax-checked + Offline-tested** | Fixed PS 7.7 `PSEnumerableBinder` array conversion bug caught during execution. Live WCS verification PENDING. |
-| 14-scenario offline test suite (`tests/`) | **Generated + Offline-tested** | `tests/Run-AegisIdTests.ps1` passed **15/15** offline checks (incl. `T04b`); **6** live checks remain `PENDING` in `tests/test-matrix.csv`. |
+| Active Response handler (`responses/`) | **Generated + Syntax-checked + Offline-tested (Win PS 5.1 & Linux pwsh 7.7)** | `responses/self-test.ps1` passed **9/9** on **both** Linux `pwsh 7.7.1` and student's Windows PowerShell `5.1.26100.10248`. Live Wazuh dispatch PENDING. |
+| Correlation helper (`scripts/Invoke-AegisIdCorrelation.ps1`) | **Generated + Syntax-checked + Offline-tested (Win PS 5.1 & Linux pwsh 7.7)** | Fixed PS 7.7 `PSEnumerableBinder` array bug and PS 5.1 UTF-8/checkpoint bug; verified `Loaded=38, SkippedDup=38` on student laptop. Live WCS verification PENDING. |
+| 14-scenario offline test suite (`tests/`) | **Generated + Offline-tested (Win PS 5.1 & Linux pwsh 7.7)** | `tests/Run-AegisIdTests.ps1` passed **15/15** offline checks on **both** Linux `pwsh 7.7.1` and student's Windows PowerShell `5.1.26100.10248`; **6** live checks remain `PENDING` in `tests/test-matrix.csv`. |
 | Sanitization & static validators (`scripts/`) | **Generated + Offline-tested** | `validate_repo.py` (**15/15** files, 0 errors), `bash -n inspect-ubuntu-lab.sh` (0 errors), `Check-Sanitization.ps1` (**0** flags). |
 | Dashboard specs (`dashboard/`) | **Generated** | Manual recreation guide, panel definitions, queries. Live `.ndjson` export is PENDING (never fabricated). |
 | Reports, slides, demo script, 20 viva Q&As (`reports/`) | **Generated** | Resume bullets and live metrics kept honestly labeled as offline / planned until live run. |
@@ -43,10 +43,9 @@ Last updated: **2026-12-29** (workspace scaffolding session)
 
 ## Blockers
 
-- **Windows PowerShell 5.1 fixes pushed**: Switched JSON test passing from `-InputJson` argv to STDIN (avoids PS 5.1 quote stripping) and hardened checkpoint JSON UTF-8 no-BOM I/O. Waiting for student `git pull` + re-run confirmation.
-- Live lab blocked on **C1 (Event 4624 Logon Type)**, verifying **`HW Virt Enabled: False`** (Hyper-V/BIOS), and confirming whether the **1 existing VirtualBox VM** already has Wazuh.
+- None for offline work (**all 15/15 tests + 9/9 AR self-tests PASS natively on Windows PowerShell 5.1!**).
+- Live lab blocked on **3 quick checks**: (1) **C1 — Event `4624` Logon Type**, (2) **Task Manager → CPU → Virtualization** (`Enabled`/`Disabled`), and (3) what OS the **1 existing VirtualBox VM** runs (and whether it has Wazuh).
 
 ## Next Action
 
-1. Pull latest fixes (`git pull`) and re-run `self-test.ps1` + `Run-AegisIdTests.ps1` in Windows CMD/PowerShell.
-2. Check Event `4624` `Logon Type` (C1) and confirm whether VirtualBox virtualization works (and what OS the 1 existing VM runs).
+Reply with those 3 redacted values so we can set up the Ubuntu 24.04 + Wazuh 5.0.0 VM on **`D:\VirtualBox VMs\`** (not `C:`).
