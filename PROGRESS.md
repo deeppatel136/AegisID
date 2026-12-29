@@ -30,11 +30,11 @@ Last updated: **2026-12-29** (workspace scaffolding session)
 
 | Checkpoint | Status | What Is Needed |
 | --- | --- | --- |
-| C1: Event Viewer 4624 Logon Type | **PENDING** | Open Event Viewer > Windows Logs > Security, filter `4624`, report the `Logon Type` number and what triggered it (no usernames/SIDs/IPs). Non-admin shell could not read Security log. |
-| C2: Laptop hardware & virtualization inventory | **Lab-verified (follow-up check)** | Windows 11 Home SL (Build 26300), PS `5.1.26100.10248`, `15.7 GB` RAM, `12` CPUs, `C:` `17.6 GB` free (too small for VM), **`D:` `184.4 GB` free** (use `D:` for VMs!), VirtualBox `7.2.20` (1 existing VM). **Verify `HW Virt Enabled: False`** (BIOS VT-x/AMD-V vs Hyper-V/Core Isolation). |
-| C3: Existing Wazuh check | **Lab-verified (host)** | Host laptop has Wazuh Agent `NOT INSTALLED` and Sysmon `NOT INSTALLED`. Confirm existing 1 VirtualBox VM does not run Wazuh 4.x. |
-| C4: VirtualBox Ubuntu 24.04 + Host-Only network + snapshots | **PENDING** | Store VM on **`D:\`**, confirm virtualization works first. |
-| C5: Wazuh 5.0.0 all-in-one install & health check | **PENDING** | After C4. |
+| C1: Event Viewer 4624 Logon Type | **PENDING** | Open Event Viewer > Windows Logs > Security, filter `4624`, report the `Logon Type` number (`2`, `3`, `5`, `7`, or `10`) and what triggered it (no usernames/SIDs/IPs). |
+| C2: Laptop hardware & virtualization inventory | **Lab-verified** | Windows 11 Home SL (Build 26300), PS `5.1.26100.10248`, `15.7 GB` RAM, `12` CPUs, `C:` `17.6 GB` free (avoid!), **`D:` `184.4 GB` free** (use `D:`!), VirtualBox `7.2.20`, Task Manager Virtualization = **`Enabled`** (WMI showed `False` likely due to Hyper-V/VBS). |
+| C3: Existing Wazuh check | **Lab-verified** | Host laptop has Wazuh Agent & Sysmon `NOT INSTALLED`; existing 1 VirtualBox VM reported as non-Wazuh (will leave untouched and create a fresh VM on `D:\`). |
+| C4: VirtualBox Ubuntu 24.04 + Host-Only network + snapshots | **IN PROGRESS** | Download Ubuntu Server 24.04 LTS ISO to `D:\ISOs\`, create `AegisID-Ubuntu-SIEM` in `D:\VirtualBox VMs\` (`4 vCPU`, `8 GB RAM`, `120 GB` dynamic VDI, Adapter 1 Host-Only, Adapter 2 NAT). |
+| C5: Wazuh 5.0.0 all-in-one install & health check | **PENDING** | After C4 snapshot `S0-Clean-Ubuntu`. |
 | C6: Windows Agent enrollment (`1517/TCP`) | **PENDING** | After C5. |
 | C7: Sysmon Event 1 & live WCS field verification | **PENDING** | Verify actual `event.code`, `LogonType` (issue #41183), SID fields, and `wazuh-events-v5-system-activity` mapping. |
 | C8: Live detection & dashboard verification | **PENDING** | Promote Draft -> Test -> Custom rules, create detectors & monitors, build dashboard, capture redacted screenshots. |
@@ -44,8 +44,8 @@ Last updated: **2026-12-29** (workspace scaffolding session)
 ## Blockers
 
 - None for offline work (**all 15/15 tests + 9/9 AR self-tests PASS natively on Windows PowerShell 5.1!**).
-- Live lab blocked on **3 quick checks**: (1) **C1 — Event `4624` Logon Type**, (2) **Task Manager → CPU → Virtualization** (`Enabled`/`Disabled`), and (3) what OS the **1 existing VirtualBox VM** runs (and whether it has Wazuh).
+- Pending: **C1 (`4624` Logon Type)** and **C4 (Ubuntu Server 24.04 VM setup + Snapshot `S0-Clean-Ubuntu`)**.
 
 ## Next Action
 
-Reply with those 3 redacted values so we can set up the Ubuntu 24.04 + Wazuh 5.0.0 VM on **`D:\VirtualBox VMs\`** (not `C:`).
+Create `AegisID-Ubuntu-SIEM` on **`D:\VirtualBox VMs\`** with Host-Only + NAT networking, install Ubuntu Server 24.04 LTS, take snapshot `S0-Clean-Ubuntu`, and share **Event 4624 Logon Type** (C1) + the VM's Host-Only IP check result.
